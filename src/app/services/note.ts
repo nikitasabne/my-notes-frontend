@@ -8,7 +8,7 @@ import { Note } from '../models/note';
 })
 
 export class NoteService {
-    private apiUrl = 'http://127.0.0.1:8000/api/notes/';
+    private apiUrl = 'https://my-note-bxuk.onrender.com/api/notes/'; // Replace with your Django API URL
 
     constructor(private http: HttpClient) {} 
 
