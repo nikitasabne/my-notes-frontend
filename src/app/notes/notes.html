@@ -1,0 +1,206 @@
+<div class="notes-page">
+  <div class="notes-container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1>My Notes</h1>
+        <p>Keep your thoughts and ideas organized.</p>
+      </div>
+
+      <div class="note-count">
+        {{ notes.length }} {{ notes.length === 1 ? 'Note' : 'Notes' }}
+      </div>
+    </div>
+
+
+    <!-- Add Note Card -->
+    <div class="add-note-card">
+
+      <h2>Add New Note</h2>
+
+      <div class="input-group">
+        <label>Title</label>
+        <input
+          type="text"
+          placeholder="Enter note title"
+          [(ngModel)]="newNote.title"
+        />
+        @if (isAddNoteSubmitted && newNote.title.trim() === '') {
+            <small class="validation-error">
+            Title is required.
+            </small>
+        }
+      </div>
+
+      <div class="input-group">
+        <label>Content</label>
+        <textarea
+          placeholder="Write your note here..."
+          [(ngModel)]="newNote.content"
+        ></textarea>
+        @if (isAddNoteSubmitted && newNote.content.trim() === '') {
+            <small class="validation-error">
+            Content is required.
+            </small>
+        }
+      </div>
+
+      <div class="add-note-button">
+        <button
+          type="button"
+          class="primary-button"
+          (click)="addNote()"
+        >
+          Add Note
+        </button>
+      </div>
+
+    </div>
+
+
+    <!-- Notes Header -->
+    <div class="notes-header">
+      <h2>Your Notes</h2>
+      <span>{{ notes.length }}</span>
+    </div>
+
+
+    <!-- Loading State -->
+    @if (isLoading) {
+    <p class="status-message">Loading notes...</p>
+    }
+
+    <!-- Error State -->
+    @if (!isLoading && errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+    <button type="button" (click)="loadNotes()">Retry</button>
+    }
+
+    <!-- Empty State -->
+    @if (!isLoading && !errorMessage && notes.length === 0) {
+    <div class="empty-state">
+        <h3>No notes available</h3>
+        <p>Add your first note above.</p>
+    </div>
+    }
+
+    <!-- Notes List -->
+    <div class="notes-grid">
+
+      @for (note of notes; track note.id) {
+
+        <div class="note-card">
+
+          <div class="note-card-content">
+
+            <h3>{{ note.title }}</h3>
+
+            <p>{{ note.content }}</p>
+
+          </div>
+
+          <div class="note-card-actions">
+
+            <button
+              type="button"
+              class="edit-button"
+              (click)="startEdit(note)"
+            >
+              Edit
+            </button>
+
+            <button
+              type="button"
+              class="delete-button"
+              (click)="deleteNote(note.id!)"
+            >
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Edit Note Modal -->
+@if (isEditPopupOpen) {
+
+  <div class="modal-backdrop">
+
+    <div class="modal">
+
+      <div class="modal-title">
+        <h3>Edit Note</h3>
+
+        <button
+          type="button"
+          class="modal-close"
+          (click)="cancelEdit()"
+        >
+          ×
+        </button>
+      </div>
+
+
+      <div class="modal-content">
+
+        <div class="input-group">
+
+          <label>Title</label>
+
+          <input
+            type="text"
+            placeholder="Title"
+            [(ngModel)]="editNote.title"
+          />
+
+        </div>
+
+
+        <div class="input-group">
+
+          <label>Content</label>
+
+          <textarea
+            placeholder="Content"
+            [(ngModel)]="editNote.content"
+          ></textarea>
+
+        </div>
+
+      </div>
+
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancelEdit()"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="updateNote()"
+        >
+          Save Changes
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
